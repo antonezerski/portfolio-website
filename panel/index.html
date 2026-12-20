@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel</title>
   <link rel="preload" href="assets/tt-hoves-pro-vf-trial.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261126-26">
+  <link rel="stylesheet" href="styles.css?v=20261220-2">
 </head>
 <body>
   <main class="panel">
@@ -28,30 +28,32 @@
           <img src="assets/search.svg" width="24" height="24" alt="">
         </div>
       </header>
-      <table class="order-table" aria-labelledby="orders-title">
-        <colgroup>
-          <col class="selection-column">
-          <col class="number-column">
-          <col class="status-column">
-          <col class="name-column" span="2">
-          <col class="date-column" span="2">
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col" aria-label="Selection, partially selected"><span class="checkbox mixed" aria-hidden="true"></span></th>
-            <th scope="col" aria-sort="descending"><span class="column-heading"><span class="column-label">№</span><img src="assets/column-sort-descending.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col"><span class="column-heading"><span class="column-label">Status</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col"><span class="column-heading"><span class="column-label">Client</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col"><span class="column-heading"><span class="column-label">Project</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col"><span class="column-heading"><span class="column-label">Pickup</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col"><span class="column-heading"><span class="column-label">Return</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
-            <th scope="col" aria-label="Download"></th>
-          </tr>
-        </thead>
-        <tbody id="orders-list"></tbody>
-      </table>
-      <span class="list-scroll-thumb" aria-hidden="true"></span>
+      <div class="list-viewport">
+        <table class="order-table" aria-labelledby="orders-title">
+          <colgroup>
+            <col class="selection-column">
+            <col class="number-column">
+            <col class="status-column">
+            <col class="name-column" span="2">
+            <col class="date-column" span="2">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" aria-label="Selection, partially selected"><span class="checkbox mixed" aria-hidden="true"></span></th>
+              <th scope="col" aria-sort="descending"><span class="column-heading"><span class="column-label">№</span><img src="assets/column-sort-descending.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col"><span class="column-heading"><span class="column-label">Status</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col"><span class="column-heading"><span class="column-label">Client</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col"><span class="column-heading"><span class="column-label">Project</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col"><span class="column-heading"><span class="column-label">Pickup</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col"><span class="column-heading"><span class="column-label">Return</span><img src="assets/column-sort.svg" width="8" height="13" alt=""></span></th>
+              <th scope="col" aria-label="Download"></th>
+            </tr>
+          </thead>
+          <tbody id="orders-list"></tbody>
+        </table>
+        <span class="list-scroll-thumb" aria-hidden="true"></span>
+      </div>
       <template id="order-row">
         <tr>
           <td aria-label="Unselected"><span class="checkbox" aria-hidden="true"></span></td>
@@ -87,13 +89,6 @@
       </header>
     </section>
   </main>
-  <div class="panel-dividers" aria-hidden="true">
-    <span class="rail-divider"></span>
-    <span class="order-divider"></span>
-    <span class="topbar-divider"></span>
-    <span class="columns-divider"></span>
-    <span class="list-bottom-divider"></span>
-  </div>
   <script type="module" src="list.js?v=20261126-3"></script>
 </body>
 </html>
