@@ -10,3 +10,5 @@ For significant changes start a task branch from updated main. Use separate Git 
 Test affected scenarios and run the project's checks. Update the handoff with decisions, verification and outstanding work. Report what remains unverified.
 Commit related changes together. Get approval before publishing, merging into main or deleting important data. Never force-push shared branches.
 Enable local checks after cloning with git config core.hooksPath .githooks. For rollback use a new branch and git revert, then verify before merging.
+
+Panel is maintained in the separate portfolio-panel repository. The panel/ folder is a release snapshot. Never edit it directly. The local server previews ../Panel/public when available. Builds use the snapshot verified against tools/panel-tree.txt. Only release from an approved commit via the Panel release command.
