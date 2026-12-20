@@ -8,7 +8,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/ja
 const paths=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const files=new Map();
 for(const path of paths){
-  if(/^(?:\.github\/|tools\/|\.githooks\/|AGENTS\.md$|HANDOFF\.md$|\.gitignore$)/.test(path)) continue;
+  if(/^(?:\.github\/|tools\/|\.githooks\/|AGENTS\.md$|HANDOFF\.md$|\.gitattributes$|\.gitignore$)/.test(path)) continue;
   assert(path==='CNAME'||path==='.nojekyll'||(types[extname(path)]&&!/(^|\/)(\.|backend\/|docs\/|node_modules\/)/.test(path)),path);
   assert(lstatSync(path).isFile(),path);
   files.set('/'+path,readFileSync(path));
