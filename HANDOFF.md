@@ -6,3 +6,5 @@ Changes to main trigger a checked Pages deployment. Keep private data out of eve
 Review demo content and distribution rights before adding a new public demo.
 
 Panel is maintained in the separate portfolio-panel repository. The panel/ folder is a release snapshot. Never edit it directly. The local server previews ../Panel/public when available. Builds use the snapshot verified against tools/panel-tree.txt. Only release from an approved commit via the Panel release command.
+
+When the two TT Hoves files match, the preview and Pages build use one shared font URL. The Panel snapshot stays intact.

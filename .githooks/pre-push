@@ -7,8 +7,5 @@ while read -r local_ref sha remote_ref old; do
     echo "Check out the branch being pushed and commit pending changes first." >&2
     exit 1
   fi
-  (
-  node tools/site.mjs
-  ) </dev/null
+  node tools/site.mjs </dev/null
 done
-
