@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+while read -r local_ref sha remote_ref old; do
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac
+  case "$sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  if [ "$sha" != "$(git rev-parse HEAD)" ] || [ -n "$(git status --porcelain)" ]; then
+    echo "Check out the branch being pushed and commit pending changes first." >&2
+    exit 1
+  fi
+  (
+  node tools/site.mjs
+  ) </dev/null
+done
+
