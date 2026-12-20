@@ -18,8 +18,6 @@
   --registry-width: 1066px;
   --topbar-height: 57px;
   --columns-height: 52px;
-  --row-height: 53px;
-  --list-offset: 7.5px;
   --panel-inset: 20px;
   --table-inset: 24px;
 }
@@ -153,11 +151,11 @@ h1, h2, .status-filter > span, .column-label, .order-value {
 .order-table tbody::before {
   content: "";
   display: table-row;
-  height: var(--list-offset);
+  height: 7.5px;
 }
 
 .order-table tbody tr {
-  height: var(--row-height);
+  height: 53px;
 }
 
 .selected-order {
@@ -259,8 +257,6 @@ h1, h2, .status-filter > span, .column-label, .order-value {
 }
 
 .list-viewport {
-  --list-start: calc(var(--columns-height) + var(--list-offset));
-  height: calc(var(--list-start) + round(down, 100% - var(--list-start), var(--row-height)));
   position: relative;
   overflow: clip;
 }
