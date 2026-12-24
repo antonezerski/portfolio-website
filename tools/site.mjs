@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {readFileSync, mkdirSync, writeFileSync, lstatSync, readdirSync, existsSync} from 'node:fs';
+import {readFileSync, mkdirSync, writeFileSync, lstatSync, readdirSync, existsSync, rmSync} from 'node:fs';
 import {dirname, extname} from 'node:path';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
@@ -62,6 +62,7 @@ for(const [path,data] of files){
 }
 console.log('Site checked',files.size,'files');
 if(process.argv[2]==='build'){
+  rmSync('_site',{recursive:true,force:true});
   mkdirSync('_site');
   for(const [path,data] of files){
     mkdirSync(dirname('_site'+path),{recursive:true});
