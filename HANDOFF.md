@@ -10,3 +10,5 @@ Panel is maintained in the separate portfolio-panel repository. The panel/ folde
 When the two TT Hoves files match, the preview and Pages build use one shared font URL. The Panel snapshot stays intact.
 
 Build regenerates the local _site output. Verified two consecutive builds and removal of a stale output file.
+
+The Pages workflow uses actions with a Node.js 24 runtime. The site build still runs on Node.js 22 in CI. The local build passed.
